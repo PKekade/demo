@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TalentLens AI - Agentic Hiring Assistant</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden-input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900">
+<div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="bg-indigo-600 p-2 rounded-lg">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745" />
+                    </svg>
+                </div>
+                <h1 class="text-xl font-bold">
+                    TalentLens <span class="text-indigo-600">AI</span>
+                </h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="flex-1 max-w-7xl mx-auto w-full px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- LEFT COLUMN -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="sticky top-24">
+
+                    <!-- Job Configuration -->
+                    <h2 class="text-2xl font-bold mb-6">
+                        <span class="bg-indigo-100 text-indigo-700 p-2 rounded-lg mr-3">1</span>
+                        Configure Role
+                    </h2>
+
+                    <div class="bg-white p-6 rounded-xl border shadow-sm space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Job Title</label>
+                            <input id="jd-title"
+                                   type="text"
+                                   class="w-full px-4 py-2 border rounded-lg" />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Requirements</label>
+                            <textarea id="jd-content"
+                                      rows="6"
+                                      class="w-full px-4 py-2 border rounded-lg resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Upload Section -->
+                    <div class="mt-8">
+                        <h2 class="text-2xl font-bold mb-6">
+                            <span class="bg-indigo-100 text-indigo-700 p-2 rounded-lg mr-3">2</span>
+                            Upload Resumes
+                        </h2>
+
+                        <label for="resume-upload"
+                               class="bg-white p-8 rounded-xl border-2 border-dashed
+                                      hover:border-indigo-400 transition
+                                      flex flex-col items-center cursor-pointer">
+
+                            <input
+                                type="file"
+                                id="resume-upload"
+                                class="hidden-input"
+                                multiple
+                                accept=".pdf,.txt"
+                            />
+
+                            <svg class="w-12 h-12 text-slate-400 mb-4" fill="none" stroke="currentColor"
+                                 viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M7 16a4 4 0 01-.88-7.903" />
+                            </svg>
+
+                            <p class="font-medium">Click to upload resumes</p>
+                            <p class="text-xs text-slate-400 mt-2 text-center">
+                                Supported formats: <strong>PDF, TXT</strong><br/>
+                                Backend: <code>http://localhost:8000</code>
+                            </p>
+                        </label>
+
+                        <div id="error-message"
+                             class="hidden mt-4 text-sm text-red-600 bg-red-50 p-3 rounded-lg border"></div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="lg:col-span-7">
+                <h2 class="text-2xl font-bold mb-6">
+                    Full-Stack Agent Analysis
+                    <span id="results-count"
+                          class="ml-3 px-2 py-0.5 bg-slate-200 rounded text-sm">
+                        0 Results
+                    </span>
+                </h2>
+
+                <div id="results-container" class="space-y-6">
+
+                    <!-- Empty State -->
+                    <div id="empty-state"
+                         class="border-2 border-dashed p-24 rounded-xl text-center text-slate-400">
+                        Upload resumes to begin analysis.
+                    </div>
+
+                    <!-- Loading -->
+                    <div id="loading-state"
+                         class="hidden bg-white p-12 rounded-xl border shadow-sm text-center">
+                        <div class="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+                        <p class="font-bold text-indigo-600">Agents are analyzing…</p>
+                    </div>
+
+                    <!-- Interview Questions -->
+                    <div id="interview-questions-section"
+                         class="hidden bg-white rounded-xl border shadow-sm p-6 animate-fadeIn">
+
+                        <h3 class="text-xl font-bold mb-4 text-indigo-700">
+                            Interview Questions Likely to Be Asked
+                        </h3>
+
+                        <!-- Tabs -->
+                        <div class="flex gap-3 mb-6">
+                            <button data-tab="technical"
+                                    class="question-tab px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium">
+                                Technical
+                            </button>
+                            <button data-tab="behavioral"
+                                    class="question-tab px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-sm font-medium">
+                                Behavioral
+                            </button>
+                            <button data-tab="systemDesign"
+                                    class="question-tab px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-sm font-medium">
+                                System Design
+                            </button>
+                        </div>
+
+                        <!-- Questions Render Area -->
+                        <div id="questions-container" class="space-y-4">
+                            <!-- Injected by index.tsx -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t py-6 text-center text-sm text-slate-500">
+        Built for Gorillaa.ai Assessment © 2024 TalentLens AI
+    </footer>
+</div>
+
+<!-- Main Script -->
+<script type="module" src="./index.tsx"></script>
+
+</body>
+</html>  

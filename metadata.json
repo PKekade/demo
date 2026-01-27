@@ -1,0 +1,6 @@
+
+{
+  "name": "TalentLens AI Agent",
+  "description": "An Agentic AI Hiring Assistant that analyzes resumes against job descriptions, identifying gaps and generating deep-dive interview questions with a robust, keyword-resistant scoring methodology.",
+  "requestFramePermissions": []
+}
