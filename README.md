@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # TalentLens AI - Agentic Hiring Assistant
 
@@ -32,3 +33,8 @@
 - **Orchestration**: Custom sequential chain (Scrutinizer -> Critic -> Strategist).
 - **Framework**: Native Python (FastAPI + Google GenAI SDK).
 - **Robustness**: Uses "Negative Scoring" to penalize keyword stuffing without project context.
+=======
+# demo
+this is my first git repository 
+author - pranjal kekade
+>>>>>>> 7cd33b57f54e26f33094c1c69f2b228d33c448e5
